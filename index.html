@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grand Prix des Systèmes</title>
+<style>
+  :root{
+    --bg:#10131a;--panel:#171b25;--panel2:#202635;--text:#f5f7fb;--muted:#aeb7c7;
+    --red:#ff4b4b;--blue:#4aa3ff;--yellow:#ffd447;--green:#38d66b;--orange:#ff9c3a;
+    --danger:#ff5570;--border:#30384d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 20% 0%,#202637 0,#10131a 45%,#080a0f 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;}
+  button,input{font:inherit}
+  .page{max-width:1180px;margin:0 auto;padding:24px;}
+  .card{background:rgba(23,27,37,.92);border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 35px rgba(0,0,0,.35);padding:22px;}
+  h1{font-size:clamp(30px,4vw,54px);line-height:1.05;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:#fff;}
+  h2{margin:0 0 12px;font-size:28px;color:#fff}.subtitle{color:var(--muted);font-size:18px;margin-bottom:20px}.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.spacer{height:18px}.hidden{display:none!important}.btn{background:linear-gradient(180deg,#ff3f3f,#b91313);color:white;border:none;border-radius:12px;padding:13px 18px;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 5px 0 #6d0909;transition:.12s transform,.12s box-shadow}.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #6d0909}.btn.secondary{background:linear-gradient(180deg,#3f9dff,#1455c8);box-shadow:0 5px 0 #0b2f73}.btn.ghost{background:#242b3a;box-shadow:none;border:1px solid #3d465e}.input{background:#0d1018;color:#fff;border:2px solid #323b52;border-radius:12px;padding:13px 14px;outline:none;min-width:240px}.input:focus{border-color:#5ba7ff}.modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.mode{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #34405a;background:#161c29;border-radius:18px;padding:22px}.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#222a3b;color:#d6ddef;padding:7px 11px;font-size:14px;font-weight:700}.warn{color:#ffd36f}.ok{color:var(--green)}.bad{color:var(--danger)}
+  .studentLayout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}.progressBar{height:16px;background:#0c0f16;border-radius:999px;border:1px solid #333b52;overflow:hidden}.progressFill{height:100%;background:linear-gradient(90deg,#ff3737,#ffd447);width:0%;transition:width .35s ease}.carPreview{display:flex;align-items:center;gap:16px}.carPreview img{width:54px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.systemBox{background:#0b0e15;border:1px solid #333b52;border-radius:16px;padding:18px;min-height:220px}.sysLabel{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}.sysTitle{font-size:20px;font-weight:900}.method{font-weight:900;text-transform:uppercase;letter-spacing:.04em}.method.graphique{color:#6ab2ff}.method.substitution{color:#ff7575}.system{font-family:"Times New Roman",serif;font-size:clamp(26px,4.1vw,44px);line-height:1.3;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;justify-content:center;margin:14px auto}.brace{font-size:2.1em;line-height:.78}.eqLines{display:flex;flex-direction:column;gap:4px;white-space:nowrap}.answerPanel{background:#111722;border:1px solid #333b52;border-radius:16px;padding:18px}.answerLine{font-family:"Times New Roman",serif;font-size:34px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.coordInput{width:105px;text-align:center;font-size:26px;background:#fff;color:#111;border:3px solid #d5d8df;border-radius:10px;padding:8px 6px;font-family:"Times New Roman",serif}.feedback{min-height:32px;font-size:18px;font-weight:800;margin-top:14px}.small{font-size:14px;color:var(--muted)}.finished{font-size:28px;font-weight:900;color:var(--green)}
+  .teacherGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.trackWrap{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#123;border:1px solid #334;box-shadow:0 14px 35px rgba(0,0,0,.4)}.trackWrap img.track{display:block;width:100%;height:auto}.raceCar{position:absolute;width:3.6%;min-width:24px;max-width:44px;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(0 3px 5px rgba(0,0,0,.75));transition:left .55s ease,top .55s ease}.raceCar.flip{filter:hue-rotate(265deg) saturate(1.4) drop-shadow(0 3px 5px rgba(0,0,0,.75))}.carName{position:absolute;transform:translate(-50%,10px);font-size:11px;font-weight:900;text-shadow:0 1px 3px #000;white-space:nowrap;transition:left .55s ease,top .55s ease}.standings{display:flex;flex-direction:column;gap:8px}.standingRow{display:grid;grid-template-columns:34px 42px 1fr auto;gap:10px;align-items:center;background:#111722;border:1px solid #333b52;border-radius:12px;padding:8px}.standingRow img{width:34px;image-rendering:pixelated}.standingName{font-weight:900}.standingMeta{font-size:13px;color:var(--muted)}.laneBadge{font-weight:900;color:#ffd36f}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0a0c11;border:1px solid #30384d;border-radius:10px;padding:9px 11px;color:#eaf1ff;display:inline-block}.leaderboardTitle{display:flex;justify-content:space-between;gap:12px;align-items:center}.countdown{font-size:44px;font-weight:900;color:#ffd447}.footerNote{margin-top:14px;color:#aeb7c7;font-size:13px}.firebaseBox{background:#0d1018;border:1px dashed #536079;padding:14px;border-radius:14px;color:#c7d0e4;font-size:14px;margin-top:14px}
+  @media(max-width:860px){.modeGrid,.studentLayout,.teacherGrid{grid-template-columns:1fr}.raceCar{width:5.2%}.page{padding:14px}.system{font-size:32px}.coordInput{width:90px}}
+</style>
+</head>
+<body>
+<div id="app" class="page"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-database-compat.js"></script>
+<script>
+// ============================================================
+// FIREBASE CONFIG
+// Pour le mode multi-appareils, remplace ces valeurs par celles
+// de ta console Firebase, puis héberge ce fichier sur GitHub Pages.
+// Sans Firebase configuré, l'app marche en mode local pour tester
+// dans plusieurs onglets du même navigateur.
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyD_hMro-04UqH-AI6-HRfRUNngrpht6DsQ",
+  authDomain: "f1-systemes-4c.firebaseapp.com",
+  databaseURL: "https://f1-systemes-4c-default-rtdb.europe-west1.firebasedatabase.app/",
+  projectId: "f1-systemes-4c",
+  storageBucket: "f1-systemes-4c.firebasestorage.app",
+  messagingSenderId: "405962611162",
+  appId: "1:405962611162:web:84e0db1d63d0dd360a88e3",
+  measurementId: "G-WHWPQRWN99"
+};
+
+const ASSETS = {
+  track: "assets/racetrack.png",
+  black: "assets/02_black_top.png",
+  orange: "assets/03_orange_top.png",
+  yellow: "assets/04_yellow_left.png",
+  white: "assets/05_white_toprow.png",
+  blue: "assets/06_blue_toprow.png",
+  silver: "assets/07_silver_toprow.png",
+  lime: "assets/08_lime_mid.png",
+  red: "assets/09_red_mid.png",
+  green: "assets/10_green_mid.png",
+  greenBrown: "assets/26_green_brown.png"
+};
+
+const CAR_DATA = [
+  {name:"Noir", src:ASSETS.black},
+  {name:"Orange", src:ASSETS.orange},
+  {name:"Jaune", src:ASSETS.yellow},
+  {name:"Blanc", src:ASSETS.white},
+  {name:"Bleu", src:ASSETS.blue},
+  {name:"Argent", src:ASSETS.silver},
+  {name:"Lime", src:ASSETS.lime},
+  {name:"Rouge", src:ASSETS.red},
+  {name:"Vert", src:ASSETS.green},
+  {name:"Vert marron", src:ASSETS.greenBrown}
+];
+
+const PROBLEMS = [
+  {id:"SYS 2 a", method:"graphique", x:"1", y:"3", lines:["y = 2x + 1", "y = -3x + 6"]},
+  {id:"SYS 1 c", method:"substitution", x:"-4", y:"5", lines:["x + 2y = 6", "x = 3y - 19"]},
+  {id:"SYS 2 c", method:"graphique", x:"-10/3", y:"-8/3", lines:["2x - y = -4", "2y - x = -2"]},
+  {id:"SYS 1 e", method:"substitution", x:"0", y:"5", lines:["x - (y - 3x) = -5", "x + 4 = 2(y - 3)"]},
+  {id:"SYS 2 d", method:"graphique", x:"4", y:"3", lines:["-3x + 2y + 6 = 0", "x + 4y - 16 = 0"]},
+  {id:"SYS 1 d", method:"substitution", x:"3", y:"11", lines:["-(4x - 3y) + 1 = 22", "y - 3 = -2(x - 7)"]}
+];
+const MAX_PLAYERS = 10;
+const RACE_ID = "course-systemes-4c";
+const channel = 'BroadcastChannel' in window ? new BroadcastChannel('f1-systemes-race') : null;
+
+function firebaseReady(){ return firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('PASTE_'); }
+let db = null;
+try{
+  if(firebaseReady()){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+  }
+}catch(e){ console.warn('Firebase non initialisé', e); db = null; }
+
+const store = {
+  async getRace(){
+    if(db){ const snap = await db.ref('races/'+RACE_ID).get(); return snap.val() || {players:{}}; }
+    return JSON.parse(localStorage.getItem('f1race') || '{"players":{}}');
+  },
+  async setRace(race){
+    if(db){ await db.ref('races/'+RACE_ID).set(race); }
+    else { localStorage.setItem('f1race', JSON.stringify(race)); if(channel) channel.postMessage('update'); window.dispatchEvent(new Event('storage')); }
+  },
+  async updatePlayer(id, patch){
+    if(db){ await db.ref('races/'+RACE_ID+'/players/'+id).update(patch); }
+    else { const race = await this.getRace(); race.players ||= {}; race.players[id] = {...race.players[id], ...patch}; await this.setRace(race); }
+  },
+  subscribe(cb){
+    if(db){ const ref = db.ref('races/'+RACE_ID); ref.on('value', snap => cb(snap.val() || {players:{}})); return ()=>ref.off(); }
+    const handler = async()=>cb(await this.getRace());
+    window.addEventListener('storage', handler);
+    if(channel) channel.onmessage = handler;
+    handler();
+    return ()=>window.removeEventListener('storage', handler);
+  }
+};
+
+const app = document.getElementById('app');
+const uid = () => 'p_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+const now = () => Date.now();
+const pad = n => String(n).padStart(2,'0');
+function fmtTime(ms){ if(!ms) return '—'; const s=Math.floor(ms/1000); return `${Math.floor(s/60)}:${pad(s%60)}`; }
+function elapsed(p){ if(!p?.startTime) return 0; return (p.finishTime || now()) - p.startTime; }
+function normalizeName(s){ return (s||'').trim().slice(0,22) || 'Pilote'; }
+
+function parseRational(str){
+  let s = String(str||'').trim().replace(/−/g,'-').replace(/\s+/g,'');
+  if(!s) return null;
+  if(/[,.]/.test(s)) return null; // pas de décimaux
+  let m = s.match(/^([+-]?\d+)$/);
+  if(m) return {n:BigInt(m[1]), d:1n};
+  m = s.match(/^([+-]?\d+)\/([+-]?\d+)$/);
+  if(!m) return null;
+  let n=BigInt(m[1]), d=BigInt(m[2]);
+  if(d===0n) return null;
+  if(d<0n){ n=-n; d=-d; }
+  const g=gcd(abs(n),d); return {n:n/g,d:d/g};
+}
+const abs = n => n<0n?-n:n;
+function gcd(a,b){ while(b){ const t=a%b; a=b; b=t;} return a||1n; }
+function eqRat(a,b){ const A=parseRational(a), B=parseRational(b); return A && B && A.n===B.n && A.d===B.d; }
+function esc(s){ return String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+function systemHtml(problem){ return `<div class="system"><div class="brace">{</div><div class="eqLines"><div>${esc(problem.lines[0])}</div><div>${esc(problem.lines[1])}</div></div></div>`; }
+
+function route(){
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode');
+  if(mode === 'teacher') return renderTeacher();
+  if(mode === 'student') return renderStudent();
+  renderHome();
+}
+
+function renderHome(){
+  app.innerHTML = `
+    <div class="card">
+      <h1>Grand Prix des Systèmes</h1>
+      <div class="subtitle">Résoudre des systèmes pour faire avancer sa voiture.</div>
+      <div class="modeGrid">
+        <div class="mode">
+          <div><h2>Mode élève</h2><p class="subtitle">Chaque bonne réponse fait avancer ta voiture d'une case.</p></div>
+          <button class="btn" onclick="location.href='?mode=student'">Entrer comme élève</button>
+        </div>
+        <div class="mode">
+          <div><h2>Mode professeur</h2><p class="subtitle">Vue d'ensemble de la course et classement en direct.</p></div>
+          <button class="btn secondary" onclick="location.href='?mode=teacher'">Ouvrir la course</button>
+        </div>
+      </div>
+      <div class="firebaseBox">
+        Mode actuel : <b>${db?'Firebase live':'local test'}</b>. ${db?'Les élèves peuvent utiliser plusieurs appareils.':'Pour une vraie course sur plusieurs appareils, il faudra ajouter la configuration Firebase dans le code.'}
+      </div>
+    </div>`;
+}
+
+async function renderStudent(){
+  let playerId = localStorage.getItem('f1playerId');
+  let race = await store.getRace();
+  let player = playerId && race.players?.[playerId];
+  if(!player) return renderJoin();
+  renderStudentGame(playerId, player);
+}
+
+async function renderJoin(){
+  const race = await store.getRace();
+  const players = Object.values(race.players||{});
+  const used = new Set(players.map(p=>p.lane));
+  const nextLane = Array.from({length:MAX_PLAYERS},(_,i)=>i+1).find(l=>!used.has(l));
+  app.innerHTML = `
+    <div class="card">
+      <h1>Choisis ton écurie</h1>
+      <div class="subtitle">Entre le nom de ta voiture. Maximum 10 pilotes.</div>
+      <div class="row"><input id="carName" class="input" placeholder="Nom de la voiture" maxlength="22"><button id="joinBtn" class="btn">Démarrer</button></div>
+      <div class="spacer"></div>
+      <div class="small">Places utilisées : ${players.length}/${MAX_PLAYERS}</div>
+      <div class="row" style="margin-top:14px">${CAR_DATA.map((c,i)=>`<span class="pill"><img src="${c.src}" style="width:24px;image-rendering:pixelated;${c.flip?'filter:hue-rotate(265deg) saturate(1.4)':''}"> ${i+1}</span>`).join('')}</div>
+    </div>`;
+  document.getElementById('joinBtn').onclick = async()=>{
+    const name = normalizeName(document.getElementById('carName').value);
+    const latest = await store.getRace();
+    const ps = Object.values(latest.players||{});
+    const usedNow = new Set(ps.map(p=>p.lane));
+    const lane = Array.from({length:MAX_PLAYERS},(_,i)=>i+1).find(l=>!usedNow.has(l));
+    if(!lane){ alert('La course est complète.'); return; }
+    const id = uid();
+    const carIndex = lane-1;
+    const p = {id,name,lane,carIndex,progress:0,current:0,startTime:now(),finishTime:null,createdAt:now()};
+    latest.players ||= {}; latest.players[id]=p;
+    await store.setRace(latest);
+    localStorage.setItem('f1playerId', id);
+    renderStudentGame(id,p);
+  };
+}
+
+function renderStudentGame(playerId, player){
+  if(player.progress >= PROBLEMS.length){
+    app.innerHTML = `
+      <div class="card">
+        <h1>Course terminée !</h1>
+        <div class="carPreview"><img src="${CAR_DATA[player.carIndex]?.src || CAR_DATA[0].src}" style="${CAR_DATA[player.carIndex]?.flip?'filter:hue-rotate(265deg) saturate(1.4)':''}"><div><div class="finished">Bravo, ${esc(player.name)} !</div><div class="subtitle">Temps : ${fmtTime(elapsed(player))}</div></div></div>
+        <button class="btn secondary" onclick="location.href='?mode=teacher'">Voir le classement</button>
+      </div>`; return;
+  }
+  const problem = PROBLEMS[player.current || player.progress];
+  const car = CAR_DATA[player.carIndex] || CAR_DATA[0];
+  app.innerHTML = `
+  <div class="studentLayout">
+    <div class="card">
+      <div class="carPreview"><img src="${car.src}" style="${car.flip?'filter:hue-rotate(265deg) saturate(1.4)':''}"><div><h2>${esc(player.name)}</h2><div class="small">Couloir ${player.lane} — case ${player.progress}/6</div></div></div>
+      <div class="spacer"></div><div class="progressBar"><div class="progressFill" style="width:${(player.progress/PROBLEMS.length)*100}%"></div></div>
+      <div class="spacer"></div>
+      <div class="systemBox">
+        <div class="sysLabel"><div class="sysTitle">Système ${player.progress+1}/6</div><div class="method ${problem.method}">${problem.method}</div></div>
+        <div class="small">${problem.id}</div>
+        ${systemHtml(problem)}
+      </div>
+    </div>
+    <div class="card answerPanel">
+      <h2>Solution</h2>
+      <div class="answerLine">S = { ( <input id="xans" class="coordInput" autocomplete="off"> ; <input id="yans" class="coordInput" autocomplete="off"> ) }</div>
+      <div id="feedback" class="feedback"></div>
+      <button id="checkBtn" class="btn" style="margin-top:12px;width:100%">Valider</button>
+      <div class="footerNote">Écris une valeur exacte. Les décimaux sont refusés.</div>
+    </div>
+  </div>`;
+  const submit = async()=>{
+    const x = document.getElementById('xans').value;
+    const y = document.getElementById('yans').value;
+    const fb = document.getElementById('feedback');
+    if(eqRat(x, problem.x) && eqRat(y, problem.y)){
+      fb.innerHTML = '<span class="ok">Correct ! Ta voiture avance.</span>';
+      const nextProgress = player.progress + 1;
+      const patch = {progress:nextProgress, current:nextProgress, lastAnswerAt:now()};
+      if(nextProgress >= PROBLEMS.length) patch.finishTime = now();
+      await store.updatePlayer(playerId, patch);
+      setTimeout(async()=>{ const race = await store.getRace(); renderStudentGame(playerId, race.players[playerId]); }, 700);
+    } else {
+      fb.innerHTML = '<span class="bad">Ce n’est pas correct. Vérifie ton système.</span>';
+    }
+  };
+  document.getElementById('checkBtn').onclick = submit;
+  document.getElementById('yans').addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
+  document.getElementById('xans').focus();
+}
+
+function renderTeacher(){
+  app.innerHTML = `
+    <div class="card">
+      <div class="leaderboardTitle"><div><h1>Vue professeur</h1><div class="subtitle">Course en direct — Grand Prix des Systèmes</div></div><div class="pill">${db?'Firebase live':'local test'}</div></div>
+      <div class="toolbar"><button id="resetBtn" class="btn ghost">Réinitialiser la course</button><button class="btn secondary" onclick="location.href='?mode=student'">Mode élève</button></div>
+      <div class="teacherGrid"><div class="trackWrap" id="trackWrap"><img class="track" src="${ASSETS.track}" alt="piste"></div><div><h2>Classement</h2><div id="standings" class="standings"></div></div></div>
+    </div>`;
+  document.getElementById('resetBtn').onclick = async()=>{ if(confirm('Réinitialiser toute la course ?')){ await store.setRace({players:{}, resetAt:now()}); }};
+  store.subscribe(updateTeacher);
+}
+
+function laneX(lane){
+  // Centres approximatifs des 10 couloirs sur l'image fournie.
+  const left = 22.1, step = 6.65;
+  return left + (lane-1)*step;
+}
+function progressY(progress){
+  // 0 = départ, 6 = arrivée.
+  const start = 87.5, finish = 13.0;
+  return start - (Math.min(progress,6)/6)*(start-finish);
+}
+function updateTeacher(race){
+  const wrap = document.getElementById('trackWrap');
+  const standings = document.getElementById('standings');
+  if(!wrap || !standings) return;
+  [...wrap.querySelectorAll('.raceCar,.carName')].forEach(e=>e.remove());
+  const players = Object.values(race.players||{}).sort((a,b)=>{
+    if((b.progress||0)!==(a.progress||0)) return (b.progress||0)-(a.progress||0);
+    const af=a.finishTime||Infinity, bf=b.finishTime||Infinity;
+    if(af!==bf) return af-bf;
+    return (a.startTime||0)-(b.startTime||0);
+  });
+  players.forEach(p=>{
+    const car = CAR_DATA[p.carIndex] || CAR_DATA[0];
+    const img=document.createElement('img'); img.className='raceCar'+(car.flip?' flip':''); img.src=car.src;
+    img.style.left=laneX(p.lane)+'%'; img.style.top=progressY(p.progress||0)+'%';
+    const name=document.createElement('div'); name.className='carName'; name.textContent=p.name;
+    name.style.left=laneX(p.lane)+'%'; name.style.top=`calc(${progressY(p.progress||0)}% + 17px)`;
+    wrap.appendChild(img); wrap.appendChild(name);
+  });
+  standings.innerHTML = players.length ? players.map((p,i)=>{
+    const car = CAR_DATA[p.carIndex] || CAR_DATA[0];
+    const done = (p.progress||0)>=PROBLEMS.length;
+    return `<div class="standingRow"><div class="laneBadge">${i+1}</div><img src="${car.src}" style="${car.flip?'filter:hue-rotate(265deg) saturate(1.4)':''}"><div><div class="standingName">${esc(p.name)}</div><div class="standingMeta">Couloir ${p.lane} · ${p.progress||0}/6 ${done?'· terminé':''}</div></div><div>${fmtTime(elapsed(p))}</div></div>`;
+  }).join('') : '<div class="subtitle">Aucun pilote pour le moment.</div>';
+}
+
+route();
+</script>
+</body>
+</html>
